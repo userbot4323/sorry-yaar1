@@ -1,0 +1,168 @@
+:root {
+    --bg-dark: #090a0f;
+    --primary: #8a2be2; /* BlueViolet */
+    --secondary: #ff1493; /* DeepPink */
+    --accent: #00ffff; /* Cyan */
+    --font-main: 'Outfit', sans-serif;
+    --font-fun: 'Caveat', cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body, html {
+    width: 100vw; height: 100vh;
+    overflow: hidden; /* Important for mobile */
+    background-color: var(--bg-dark);
+    font-family: var(--font-main);
+    color: #fff;
+}
+
+/* --- PREMIUM FLUID BLOBS --- */
+.blob { position: absolute; filter: blur(80px); opacity: 0.6; z-index: 0; border-radius: 50%; animation: floatBlob 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+.blob-1 { background: var(--primary); width: 45vw; height: 45vw; top: -10%; left: -10%; }
+.blob-2 { background: var(--secondary); width: 50vw; height: 50vw; bottom: -10%; right: -10%; animation-delay: -5s; }
+.blob-3 { background: var(--accent); width: 35vw; height: 35vw; top: 40%; left: 40%; animation-delay: -10s; }
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(10vw, 10vh) scale(1.2); }
+    100% { transform: translate(-10vw, -10vh) scale(0.9); }
+}
+
+/* --- PARTICLES BACKGROUND --- */
+#tsparticles { position: absolute; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* --- STAGE --- */
+.stage { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 15px; }
+.hidden { display: none !important; }
+
+/* --- GLASS CARD --- */
+.glass-card {
+    width: 100%; max-width: 600px;
+    height: 600px; /* Fixed height to prevent collapse */
+    max-height: 90vh; /* Better mobile fit */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpFade {
+    0% { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.window-content { flex: 1; position: relative; width: 100%; height: 100%; }
+
+/* Views System */
+.view {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    padding: 30px 25px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.view.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.view.exit { transform: translateY(-20px); opacity: 0; }
+
+/* --- VIEW 1: TEXT REVEAL --- */
+.floating-emoji { font-size: 3.5rem; margin-bottom: 15px; animation: gentleBounce 3s infinite ease-in-out; }
+@keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+.magic-title {
+    font-family: var(--font-fun); font-size: 3.2rem; font-weight: 700;
+    margin-bottom: 20px; text-align: center; line-height: 1.1;
+    color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.text-container {
+    width: 100%; background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255,255,255,0.05); border-radius: 24px;
+    padding: 20px 25px; margin-bottom: 25px;
+    font-size: 1.1rem; line-height: 1.6; color: #f1f5f9;
+    text-align: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.word { display: inline-block; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; margin-right: 5px; }
+.word.visible { opacity: 1; transform: translateY(0); }
+.word.highlight { color: var(--accent); font-weight: 700; text-shadow: 0 0 10px rgba(0,255,255,0.4); }
+.word.pink { color: var(--secondary); font-weight: 700; text-shadow: 0 0 10px rgba(255,20,147,0.4); }
+
+.progress-container { width: 100%; margin-bottom: 25px; text-align: center; }
+.progress-label { margin-bottom: 10px; font-weight: 500; color: #cbd5e1; font-size: 1rem; }
+.progress-bar-bg { width: 100%; height: 12px; background: rgba(0,0,0,0.3); border-radius: 20px; overflow: hidden; }
+.progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--secondary), var(--accent)); transition: width 0.1s ease; border-radius: 20px; }
+.progress-pct { margin-top: 8px; font-weight: 700; font-size: 1.2rem; color: #fff; }
+
+.premium-btn {
+    padding: 16px 36px; font-family: var(--font-main); font-size: 1.1rem; font-weight: 700;
+    color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px; cursor: pointer; transition: all 0.3s ease;
+    backdrop-filter: blur(10px); box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.premium-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+
+/* --- VIEW 2: THE BOSS FIGHT --- */
+#view-boss { padding-top: 10px; }
+.boss-title { font-family: var(--font-fun); font-size: 3rem; color: #fff; margin-bottom: 5px; text-align: center; }
+.big-emoji { font-size: 4.5rem; display: inline-block; margin-bottom: 15px; }
+.heartbeat { animation: heartbeat 1s infinite alternate ease-in-out; }
+@keyframes heartbeat { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+
+.message-box { background: rgba(255,255,255,0.05); padding: 15px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px; text-align: center; }
+.highlight-boss { font-size: 1.2rem; font-weight: 600; color: #e2e8f0; line-height: 1.5; }
+
+.battle-arena { position: relative; width: 100%; height: 280px; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; background: rgba(0,0,0,0.1); overflow: hidden; }
+
+.btn-boss {
+    position: absolute; padding: 15px 25px; font-size: 1rem; font-weight: 700; border-radius: 50px; font-family: var(--font-main);
+    border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3); outline: none; z-index: 10;
+}
+.btn-boss.yes {
+    top: 35%; left: 50%; transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #10b981, #059669); /* Beautiful Emerald */
+    white-space: nowrap;
+}
+.btn-boss.no {
+    top: 65%; left: 50%; transform: translate(-50%, -50%); z-index: 5;
+    background: #ef4444; color: white; white-space: nowrap;
+}
+
+.fake-no-btn {
+    position: absolute; padding: 12px 20px; font-size: 0.9rem; border-radius: 50px; font-weight: 700; font-family: var(--font-main);
+    background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ef4444;
+    pointer-events: none; opacity: 0.7; z-index: 1;
+}
+
+/* --- VIEW 3: SUCCESS --- */
+.success-content { text-align: center; width: 100%; }
+.explosion-emoji { font-size: 5rem; animation: explode 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes explode { 0% { transform: scale(0) rotate(-45deg); } 100% { transform: scale(1) rotate(0); } }
+
+.success-header { font-family: var(--font-main); font-size: 2.5rem; font-weight: 900; margin-bottom: 5px; }
+.text-gradient { background: linear-gradient(to right, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.fun-text { font-family: var(--font-fun); font-size: 2rem; color: #fff; margin-bottom: 25px; display: inline-block; transform: rotate(-2deg); }
+
+.stats-box { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 20px; display: inline-block; text-align: left; margin-bottom: 25px; width: 100%; max-width: 350px; }
+.stat-item { font-size: 1.1rem; margin-bottom: 12px; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+.stat-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.stat-value { font-weight: 700; }
+
+.final-msg { font-size: 1.2rem; font-weight: 500; line-height: 1.6; color: #f1f5f9; }
+
+/* Responsive specific tweaks */
+@media (max-width: 400px) {
+    .magic-title { font-size: 2.5rem; }
+    .text-container { font-size: 1rem; padding: 15px; }
+    .view { padding: 20px 15px; }
+    .battle-arena { height: 250px; }
+    .btn-boss { padding: 12px 20px; font-size: 0.9rem; }
+    .success-header { font-size: 2rem; }
+    .window-content { height: 550px; }
+}

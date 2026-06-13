@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meri Bestie! 🥺</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Premium Fluid Blobs Background -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Starry Particles -->
+    <div id="tsparticles"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="stage-desktop" class="stage active">
+        
+        <div class="glass-card" id="main-window">
+            <div class="window-content">
+                <!-- VIEW 1: The Apology Text -->
+                <div class="view active" id="view-text">
+                    <div class="floating-emoji">🥺</div>
+                    <h1 class="magic-title">Oye Nautanki, Maaf Kar De! ✨</h1>
+                    
+                    <div class="text-container">
+                        <p id="animated-text"></p>
+                    </div>
+
+                    <div class="progress-container hidden" id="emotion-progress">
+                        <div class="progress-label">Melting your gussa... <span class="spinner">⏳</span></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="upload-bar"></div>
+                        </div>
+                        <div class="progress-pct" id="upload-pct">0%</div>
+                    </div>
+
+                    <button class="premium-btn hidden" id="btn-start-game">
+                        <span>EK LAST CHEEZ 👉</span>
+                    </button>
+                </div>
+
+                <!-- VIEW 2: The Boss Fight (Yes/No) -->
+                <div class="view hidden" id="view-boss">
+                    <h1 class="boss-title">MANJA NA PAGLI!</h1>
+                    <div class="emoji-container">
+                        <span class="big-emoji heartbeat">🤝</span>
+                    </div>
+                    
+                    <div class="message-box">
+                        <p class="highlight-boss">Kya meri sabse cute aur best dost mera gussa chhod rahi hai?</p>
+                    </div>
+
+                    <div class="battle-arena" id="battle-arena">
+                        <button class="btn-boss yes" id="boss-yes">
+                            <span>HAAN, MAAN GAYI! 🥰</span>
+                        </button>
+                        
+                        <button class="btn-boss no" id="boss-no">
+                            <span>KABHI NAHI 😤</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: SUCCESS! -->
+                <div class="view hidden" id="view-success">
+                    <div class="success-content">
+                        <div class="explosion-emoji">🎉</div>
+                        <h1 class="success-header text-gradient">BESTIES FOREVER!</h1>
+                        <h2 class="fun-text">Gussa Khatam! Drama Shuru!</h2>
+                        <div class="stats-box">
+                            <div class="stat-item"><span>Status:</span> <span class="stat-value">Gussa 0%</span></div>
+                            <div class="stat-item"><span>Dosti Level:</span> <span class="stat-value text-gradient">Infinity ♾️</span></div>
+                            <div class="stat-item"><span>Next Task:</span> <span class="stat-value">Gossip & Momo Party 🥟</span></div>
+                        </div>
+                        <p class="final-msg">Tu hi toh meri best friend hai yaar! Chal ab apna gussa fek aur jaldi momos party plan kar! 😎✨</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
